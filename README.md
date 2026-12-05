@@ -20,6 +20,7 @@ Latest version link: https://login.salesforce.com/packaging/installPackage.apexp
  - Feature inspired by the idea posted on the Copado community: [Improved Base Branch Enforcement for User Story Deployments](https://success.copado.com/s/idea-list#0875p000000D7tNAAS)
  - Activate User Story Current Branch Calculation flow
  - Assign Toolbelt for Copado - User Story Base Branch Control permission set to your users
+ - Applies only to user stories that have a base branch. A story without a base branch, or whose current branch has not been calculated yet, can be promoted
 
 ### User story title addition
  - Adds the value of a user story field, by default the Jira key, to the start or the end of the user story title, for example `[PROJ-1234] Add new object` or `Add new object [PROJ-1234]`
@@ -33,6 +34,7 @@ Latest version link: https://login.salesforce.com/packaging/installPackage.apexp
 ## Change log
 - Unreleased
   - User story title addition
+  - Fixed user stories without a base branch being blocked from promotion
 - 1.0.0
   - Fixed empty user story base branch causing flow to fail problem
 - 0.2.0
