@@ -30,9 +30,25 @@ Latest version link: https://login.salesforce.com/packaging/installPackage.apexp
    - User Story Title Addition Mode: `Prefix` or `Suffix`
    - User Story Title Allow Truncation: when the title would exceed 255 characters, cut the end of the original title. When unchecked, the text is not cut and the addition is left out (a tag for an old key is removed so the title never shows the wrong key)
 
+## Development
+
+Pull requests into `main` and `release/**` run the Validate workflow (`.github/workflows/validate.yml`). It does a check-only deployment of `force-app` to a test org that has Copado installed and runs the package's Apex tests. Nothing is saved in the test org. Every Apex class and trigger must reach 75% coverage.
+
+The workflow logs in with the `TEST_ORG_SFDX_AUTH_URL` repository secret, which holds the test org's SFDX auth URL (`sf org display --verbose --json` prints it as `sfdxAuthUrl`). Pull requests from forks don't receive secrets, so their validation fails; a maintainer can validate such a change locally or from a branch in this repository.
+
+Run the same check locally:
+
+```
+sf project deploy validate --source-dir force-app --target-org <test-org-alias> \
+  --test-level RunSpecifiedTests \
+  --tests $(find force-app -name '*Test.cls' -exec basename {} .cls \; | sort | paste -sd' ' -) \
+  --wait 30
+```
+
 ## Change log
 - Unreleased
   - User story title addition
+  - Continuous integration: pull requests are validated against a test org with the Apex tests
 - 1.0.0
   - Fixed empty user story base branch causing flow to fail problem
 - 0.2.0

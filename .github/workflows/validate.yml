@@ -1,0 +1,85 @@
+name: Validate
+
+# Check-only deploy of force-app to a test org with Copado installed, running the
+# package's Apex tests. Nothing is saved in the test org.
+# RunSpecifiedTests requires every Apex class and trigger in the deployment to reach
+# 75% coverage, which is at least as strict as package version creation.
+
+on:
+  pull_request:
+    branches: [main, 'release/**']
+  push:
+    branches: ['release/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One validation at a time: all runs share the same test org.
+concurrency:
+  group: test-org-validate
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      SF_AUTOUPDATE_DISABLE: 'true'
+      SF_SKIP_NEW_VERSION_CHECK: 'true'
+      SF_DISABLE_TELEMETRY: 'true'
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install Salesforce CLI
+        run: npm install --global @salesforce/cli
+
+      - name: Authenticate to test org
+        env:
+          TEST_ORG_SFDX_AUTH_URL: ${{ secrets.TEST_ORG_SFDX_AUTH_URL }}
+        run: |
+          if [ -z "$TEST_ORG_SFDX_AUTH_URL" ]; then
+            echo "::error::TEST_ORG_SFDX_AUTH_URL secret is not set (pull requests from forks don't receive secrets)."
+            exit 1
+          fi
+          printf '%s' "$TEST_ORG_SFDX_AUTH_URL" > "$RUNNER_TEMP/auth-url.txt"
+          sf org login sfdx-url --sfdx-url-file "$RUNNER_TEMP/auth-url.txt" --alias test-org
+          rm -f "$RUNNER_TEMP/auth-url.txt"
+
+      - name: Find Apex test classes
+        id: tests
+        run: |
+          tests=$(find force-app -name '*Test.cls' -exec basename {} .cls \; | sort | paste -sd' ' -)
+          if [ -z "$tests" ]; then
+            echo "::error::No Apex test classes (*Test.cls) found in force-app."
+            exit 1
+          fi
+          echo "Test classes: $tests"
+          echo "list=$tests" >> "$GITHUB_OUTPUT"
+
+      - name: Validate deployment and run tests
+        run: |
+          sf project deploy validate \
+            --source-dir force-app \
+            --target-org test-org \
+            --test-level RunSpecifiedTests \
+            --tests ${{ steps.tests.outputs.list }} \
+            --coverage-formatters json-summary \
+            --results-dir test-results \
+            --wait 30
+
+      - name: Coverage summary
+        if: always()
+        run: |
+          f=test-results/coverage/coverage-summary.json
+          if [ ! -f "$f" ]; then echo "No coverage summary produced."; exit 0; fi
+          node -e '
+            const s = require(process.argv[1]);
+            for (const [name, v] of Object.entries(s)) {
+              console.log(`${v.lines.pct}%\t${v.lines.covered}/${v.lines.total}\t${name}`);
+            }
+          ' "$PWD/$f"
