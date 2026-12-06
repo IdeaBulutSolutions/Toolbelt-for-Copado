@@ -33,6 +33,7 @@ Latest version link: https://login.salesforce.com/packaging/installPackage.apexp
 ## Change log
 - Unreleased
   - User story title addition
+  - Packaged flows updated to API version 62.0
 - 1.0.0
   - Fixed empty user story base branch causing flow to fail problem
 - 0.2.0
