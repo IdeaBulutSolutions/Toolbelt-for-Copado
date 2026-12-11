@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Parent_Bundle_Story__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>The bundle user story this user story belongs to. Filled by Toolbelt for Copado.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>The bundle user story that contains this user story.</inlineHelpText>
+    <label>Parent Bundle Story</label>
+    <referenceTo>copado__User_Story__c</referenceTo>
+    <relationshipLabel>Child Bundle Stories</relationshipLabel>
+    <relationshipName>Child_Bundle_Stories</relationshipName>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>
