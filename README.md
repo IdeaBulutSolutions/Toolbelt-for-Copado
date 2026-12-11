@@ -11,6 +11,8 @@ Latest version link: https://login.salesforce.com/packaging/installPackage.apexp
 ### Scheduled Deployment File Remover
  - Featured inspired by below idea, to automatically free up storage space on the Copado org
  - Activate Scheduled Deployment File Remover flow
+ - Each weekly run removes the files whose title starts with "Deploy" from successful deployments changed in the last 14 days. Files from older deployments are not touched: remove them once by hand, for example with Data Loader or the Files tab
+ - To get an email when a run fails, set File Remover Fault Email in Setup > Custom Metadata Types > Toolbelt Setting > Default
 
 ### Auto select Attach file to deployment
  - Feature inspired by the idea posted on the Copado community: [Allow a way to attach deployment files by default when a User Story is promoted through 'Promote and Deploy'](https://success.copado.com/s/idea-list#0875p000000D7tSAAS)
@@ -33,6 +35,7 @@ Latest version link: https://login.salesforce.com/packaging/installPackage.apexp
 ## Change log
 - Unreleased
   - User story title addition
+  - Fixed the Scheduled Deployment File Remover failing on orgs with many deployments, and added a failure email
 - 1.0.0
   - Fixed empty user story base branch causing flow to fail problem
 - 0.2.0
