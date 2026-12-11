@@ -1,11 +1,38 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <name>Send_Fault_Email</name>
+        <label>Send Fault Email</label>
+        <locationX>1106</locationX>
+        <locationY>612</locationY>
+        <actionName>emailSimple</actionName>
+        <actionType>emailSimple</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>emailAddresses</name>
+            <value>
+                <elementReference>Get_Fault_Settings.File_Remover_Fault_Email__c</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>emailSubject</name>
+            <value>
+                <stringValue>Toolbelt for Copado: Scheduled File Remover failed</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>emailBody</name>
+            <value>
+                <elementReference>faultEmailBody</elementReference>
+            </value>
+        </inputParameters>
+    </actionCalls>
     <apiVersion>57.0</apiVersion>
     <assignments>
         <name>Collect_Content_Document_Ids</name>
         <label>Collect Content Document Ids</label>
         <locationX>264</locationX>
-        <locationY>972</locationY>
+        <locationY>1188</locationY>
         <assignmentItems>
             <assignToReference>contentDocumentIds</assignToReference>
             <operator>Add</operator>
@@ -21,7 +48,7 @@
         <name>Collect_Deployment_Ids_to_List</name>
         <label>Collect Deployment Ids to List</label>
         <locationX>264</locationX>
-        <locationY>516</locationY>
+        <locationY>612</locationY>
         <assignmentItems>
             <assignToReference>deploymentIds</assignToReference>
             <operator>Add</operator>
@@ -33,15 +60,86 @@
             <targetReference>Loop_Deployments</targetReference>
         </connector>
     </assignments>
-    <description>This flow runs weekly to delete Deploy files related to the successful deployments</description>
+    <decisions>
+        <name>Any_Deployments</name>
+        <label>Any Deployments?</label>
+        <locationX>176</locationX>
+        <locationY>384</locationY>
+        <defaultConnectorLabel>No Deployments</defaultConnectorLabel>
+        <rules>
+            <name>Has_Deployments</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Successful_Deployments</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Loop_Deployments</targetReference>
+            </connector>
+            <label>Has Deployments</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Any_Files</name>
+        <label>Any Files?</label>
+        <locationX>176</locationX>
+        <locationY>960</locationY>
+        <defaultConnectorLabel>No Files</defaultConnectorLabel>
+        <rules>
+            <name>Has_Files</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Files_Related_to_Deployments</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Loop_Content_Versions</targetReference>
+            </connector>
+            <label>Has Files</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Fault_Email_Set</name>
+        <label>Fault Email Set?</label>
+        <locationX>1106</locationX>
+        <locationY>504</locationY>
+        <defaultConnectorLabel>No Fault Email</defaultConnectorLabel>
+        <rules>
+            <name>Has_Fault_Email</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Fault_Settings.File_Remover_Fault_Email__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Send_Fault_Email</targetReference>
+            </connector>
+            <label>Has Fault Email</label>
+        </rules>
+    </decisions>
+    <description>This flow runs weekly to delete Deploy files related to successful deployments changed in the last 14 days. On failure it emails the File Remover Fault Email address in Toolbelt Setting (Default), if set.</description>
     <environments>Default</environments>
+    <formulas>
+        <name>fourteenDaysAgo</name>
+        <dataType>DateTime</dataType>
+        <expression>NOW() - 14</expression>
+    </formulas>
     <interviewLabel>Scheduled Idea Bulut File Remover {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Scheduled Idea Bulut File Remover</label>
     <loops>
         <name>Loop_Content_Versions</name>
         <label>Loop Content Versions</label>
         <locationX>176</locationX>
-        <locationY>852</locationY>
+        <locationY>1068</locationY>
         <collectionReference>Get_Files_Related_to_Deployments</collectionReference>
         <iterationOrder>Asc</iterationOrder>
         <nextValueConnector>
@@ -55,7 +153,7 @@
         <name>Loop_Deployments</name>
         <label>Loop Deployments</label>
         <locationX>176</locationX>
-        <locationY>396</locationY>
+        <locationY>492</locationY>
         <collectionReference>Get_Successful_Deployments</collectionReference>
         <iterationOrder>Asc</iterationOrder>
         <nextValueConnector>
@@ -88,7 +186,10 @@
         <name>Delete_Files_Related_to_Successful_Deployments</name>
         <label>Delete Files Related to Successful Deployments</label>
         <locationX>176</locationX>
-        <locationY>1188</locationY>
+        <locationY>1404</locationY>
+        <faultConnector>
+            <targetReference>Get_Fault_Settings</targetReference>
+        </faultConnector>
         <filterLogic>and</filterLogic>
         <filters>
             <field>Id</field>
@@ -100,14 +201,38 @@
         <object>ContentDocument</object>
     </recordDeletes>
     <recordLookups>
+        <name>Get_Fault_Settings</name>
+        <label>Get Fault Settings</label>
+        <locationX>1106</locationX>
+        <locationY>396</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Fault_Email_Set</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>DeveloperName</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Default</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Toolbelt_Setting__mdt</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
         <name>Get_Files_Related_to_Deployments</name>
         <label>Get Files Related to Deployments</label>
         <locationX>176</locationX>
-        <locationY>732</locationY>
+        <locationY>828</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>Loop_Content_Versions</targetReference>
+            <targetReference>Any_Files</targetReference>
         </connector>
+        <faultConnector>
+            <targetReference>Get_Fault_Settings</targetReference>
+        </faultConnector>
         <filterLogic>and</filterLogic>
         <filters>
             <field>FirstPublishLocationId</field>
@@ -134,14 +259,24 @@
         <locationY>276</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>Loop_Deployments</targetReference>
+            <targetReference>Any_Deployments</targetReference>
         </connector>
+        <faultConnector>
+            <targetReference>Get_Fault_Settings</targetReference>
+        </faultConnector>
         <filterLogic>and</filterLogic>
         <filters>
             <field>copado__Status__c</field>
             <operator>EqualTo</operator>
             <value>
                 <stringValue>Completed Successfully</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>LastModifiedDate</field>
+            <operator>GreaterThanOrEqualTo</operator>
+            <value>
+                <elementReference>fourteenDaysAgo</elementReference>
             </value>
         </filters>
         <getFirstRecordOnly>false</getFirstRecordOnly>
@@ -162,6 +297,13 @@
         <triggerType>Scheduled</triggerType>
     </start>
     <status>Draft</status>
+    <textTemplates>
+        <name>faultEmailBody</name>
+        <isViewedAsPlainText>true</isViewedAsPlainText>
+        <text>The Scheduled Deployment File Remover flow (Toolbelt for Copado) failed at {!$Flow.CurrentDateTime}. No files were deleted in this run; the flow runs again at its next weekly schedule.
+
+Error: {!$Flow.FaultMessage}</text>
+    </textTemplates>
     <variables>
         <name>contentDocumentIds</name>
         <dataType>String</dataType>
