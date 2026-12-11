@@ -1,9 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
-    <description>This permission set has necessary permissions for prevention deployment of a user stories base branch functionality</description>
+    <description>Access to the Toolbelt for Copado user story fields: base branch control (Current Branch) and Parent Bundle Story</description>
     <fieldPermissions>
         <editable>true</editable>
         <field>copado__User_Story__c.Current_Branch__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>true</editable>
+        <field>copado__User_Story__c.Parent_Bundle_Story__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
