@@ -41,6 +41,7 @@ Latest version link: https://login.salesforce.com/packaging/installPackage.apexp
   - User story title addition
   - Added the Parent Bundle Story lookup on user stories
   - Fixed user stories without a base branch being blocked from promotion
+  - Packaged flows updated to API version 62.0
 - 1.0.0
   - Fixed empty user story base branch causing flow to fail problem
 - 0.2.0
