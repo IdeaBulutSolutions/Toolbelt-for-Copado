@@ -22,6 +22,7 @@ Latest version link: https://login.salesforce.com/packaging/installPackage.apexp
  - Feature inspired by the idea posted on the Copado community: [Improved Base Branch Enforcement for User Story Deployments](https://success.copado.com/s/idea-list#0875p000000D7tNAAS)
  - Activate User Story Current Branch Calculation flow
  - Assign Toolbelt for Copado - User Story Base Branch Control permission set to your users
+ - Applies only to user stories that have a base branch. A story without a base branch, or whose current branch has not been calculated yet, can be promoted
 
 ### User story title addition
  - Adds the value of a user story field, by default the Jira key, to the start or the end of the user story title, for example `[PROJ-1234] Add new object` or `Add new object [PROJ-1234]`
@@ -32,9 +33,17 @@ Latest version link: https://login.salesforce.com/packaging/installPackage.apexp
    - User Story Title Addition Mode: `Prefix` or `Suffix`
    - User Story Title Allow Truncation: when the title would exceed 255 characters, cut the end of the original title. When unchecked, the text is not cut and the addition is left out (a tag for an old key is removed so the title never shows the wrong key)
 
+### Parent bundle story
+ - Adds a Parent Bundle Story lookup to the user story: the bundle user story this story belongs to. Bundle stories can list their children in a Child Bundle Stories related list
+ - Filled by hand for now; automatic filling from Copado bundles is planned
+ - Assign the Toolbelt for Copado - User Story Base Branch Control permission set (it now also grants read and edit on Parent Bundle Story), and add the field and the related list to your user story page layouts
+
 ## Change log
 - Unreleased
   - User story title addition
+  - Added the Parent Bundle Story lookup on user stories
+  - Fixed user stories without a base branch being blocked from promotion
+  - Packaged flows updated to API version 62.0
   - Fixed the Scheduled Deployment File Remover failing on orgs with many deployments, and added a failure email
 - 1.0.0
   - Fixed empty user story base branch causing flow to fail problem

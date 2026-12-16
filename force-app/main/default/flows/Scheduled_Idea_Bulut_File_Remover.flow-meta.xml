@@ -27,7 +27,7 @@
             </value>
         </inputParameters>
     </actionCalls>
-    <apiVersion>57.0</apiVersion>
+    <apiVersion>62.0</apiVersion>
     <assignments>
         <name>Collect_Content_Document_Ids</name>
         <label>Collect Content Document Ids</label>
