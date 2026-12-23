@@ -2,14 +2,18 @@
 
 Welcome to Idea Bulut's Toolbelt for Copado. This repository contains a collection of tools and utilities that I use to make  life easier for Copado Release Managers and Developers.
 
-Latest version link: https://login.salesforce.com/packaging/installPackage.apexp?p0=04t8d000000EfmfAAC
+## Install
 
-0.1.0: https://login.salesforce.com/packaging/installPackage.apexp?p0=04t8d000000EfhZAAS
+| Version | Install link |
+|---|---|
+| 1.0.0 (latest) | [Install](https://login.salesforce.com/packaging/installPackage.apexp?p0=04t8d000000EmVmAAK) |
+| 0.2.0 | [Install](https://login.salesforce.com/packaging/installPackage.apexp?p0=04t8d000000EfmfAAC) |
+| 0.1.0 | [Install](https://login.salesforce.com/packaging/installPackage.apexp?p0=04t8d000000EfhZAAS) |
 
 ## Features
  
 ### Scheduled Deployment File Remover
- - Featured inspired by below idea, to automatically free up storage space on the Copado org
+ - Frees up file storage on the Copado org by removing deployment files every week
  - Activate Scheduled Deployment File Remover flow
  - Each weekly run removes the files whose title starts with "Deploy" from successful deployments changed in the last 14 days. Files from older deployments are not touched: remove them once by hand, for example with Data Loader or the Files tab
  - To get an email when a run fails, set File Remover Fault Email in Setup > Custom Metadata Types > Toolbelt Setting > Default
@@ -45,6 +49,7 @@ Latest version link: https://login.salesforce.com/packaging/installPackage.apexp
   - Fixed user stories without a base branch being blocked from promotion
   - Packaged flows updated to API version 62.0
   - Fixed the Scheduled Deployment File Remover failing on orgs with many deployments, and added a failure email
+  - Fixed the README install link, which pointed to version 0.2.0 instead of the latest
 - 1.0.0
   - Fixed empty user story base branch causing flow to fail problem
 - 0.2.0
