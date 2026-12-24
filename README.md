@@ -26,6 +26,8 @@ Welcome to Idea Bulut's Toolbelt for Copado. This repository contains a collecti
  - Feature inspired by the idea posted on the Copado community: [Improved Base Branch Enforcement for User Story Deployments](https://success.copado.com/s/idea-list#0875p000000D7tNAAS)
  - Activate User Story Current Branch Calculation flow
  - Assign Toolbelt for Copado - User Story Base Branch Control permission set to your users
+ - The permission set gives read-only access to Current Branch: the flow sets it, and users can't change it
+ - Remove edit access on Current Branch (User Story) from profiles and other permission sets. Package installs can give profiles that access, and users who can edit the field can change it to get past the check
  - Applies only to user stories that have a base branch. A story without a base branch, or whose current branch has not been calculated yet, can be promoted
 
 ### User story title addition
@@ -50,6 +52,7 @@ Welcome to Idea Bulut's Toolbelt for Copado. This repository contains a collecti
   - Packaged flows updated to API version 62.0
   - Fixed the Scheduled Deployment File Remover failing on orgs with many deployments, and added a failure email
   - Fixed the README install link, which pointed to version 0.2.0 instead of the latest
+  - Fixed the base branch control permission set letting users edit Current Branch, which let them get past the check
 - 1.0.0
   - Fixed empty user story base branch causing flow to fail problem
 - 0.2.0
