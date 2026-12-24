@@ -25,6 +25,7 @@ Welcome to Idea Bulut's Toolbelt for Copado. This repository contains a collecti
 ### Prevention of deployment of a user story past its base branch
  - Feature inspired by the idea posted on the Copado community: [Improved Base Branch Enforcement for User Story Deployments](https://success.copado.com/s/idea-list#0875p000000D7tNAAS)
  - Activate User Story Current Branch Calculation flow
+ - The flow fills in Current Branch when a user story is created and whenever its environment changes. User stories that already exist when you activate the flow get it the next time their environment changes. When the environment has no outgoing pipeline connection, for example the last environment of the pipeline, Current Branch is left blank
  - Assign Toolbelt for Copado - User Story Base Branch Control permission set to your users
  - The permission set gives read-only access to Current Branch: the flow sets it, and users can't change it
  - Remove edit access on Current Branch (User Story) from profiles and other permission sets. Package installs can give profiles that access, and users who can edit the field can change it to get past the check
@@ -55,6 +56,7 @@ Welcome to Idea Bulut's Toolbelt for Copado. This repository contains a collecti
   - Fixed the README install link, which pointed to version 0.2.0 instead of the latest
   - Fixed the base branch control permission set letting users edit Current Branch, which let them get past the check
   - Added the Base Branch Bypass permission set, so release managers can deploy past the base branch on purpose
+  - Current Branch is now also calculated when a user story is created, and for user stories without a base branch
 - 1.0.0
   - Fixed empty user story base branch causing flow to fail problem
 - 0.2.0

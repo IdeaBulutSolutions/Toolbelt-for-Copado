@@ -1,6 +1,32 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <apiVersion>62.0</apiVersion>
+    <decisions>
+        <name>Pipeline_Connection_Found</name>
+        <label>Pipeline Connection Found</label>
+        <locationX>182</locationX>
+        <locationY>395</locationY>
+        <defaultConnector>
+            <targetReference>Clear_user_story_current_branch</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Not Found</defaultConnectorLabel>
+        <rules>
+            <name>Found</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Pipeline_Connections</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_user_story_current_branch</targetReference>
+            </connector>
+            <label>Found</label>
+        </rules>
+    </decisions>
+    <description>Sets Current Branch on a user story to the branch of its environment in its pipeline, when the story is created and whenever its environment changes. Clears it when no pipeline connection is found.</description>
     <environments>Default</environments>
     <interviewLabel>User Story Base Branch Control {!$Flow.CurrentDateTime}</interviewLabel>
     <label>User Story Current Branch Calculation</label>
@@ -24,22 +50,16 @@
     </processMetadataValues>
     <processType>AutoLaunchedFlow</processType>
     <recordLookups>
+        <description>The pipeline connection that starts at the story&apos;s environment, in the pipeline of the story&apos;s project or of its release&apos;s project.</description>
         <name>Pipeline_Connections</name>
         <label>Pipeline Connections</label>
-        <locationX>176</locationX>
-        <locationY>395</locationY>
+        <locationX>182</locationX>
+        <locationY>287</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>Update_user_story_current_branch</targetReference>
+            <targetReference>Pipeline_Connection_Found</targetReference>
         </connector>
-        <filterLogic>and</filterLogic>
-        <filters>
-            <field>copado__Deployment_Flow__c</field>
-            <operator>EqualTo</operator>
-            <value>
-                <elementReference>User_Story_Pipeline.Id</elementReference>
-            </value>
-        </filters>
+        <filterLogic>1 AND (2 OR 3)</filterLogic>
         <filters>
             <field>copado__Source_Environment__c</field>
             <operator>EqualTo</operator>
@@ -47,45 +67,45 @@
                 <elementReference>$Record.copado__Environment__c</elementReference>
             </value>
         </filters>
-        <getFirstRecordOnly>true</getFirstRecordOnly>
-        <object>copado__Deployment_Flow_Step__c</object>
-        <sortField>copado__Branch__c</sortField>
-        <sortOrder>Asc</sortOrder>
-        <storeOutputAutomatically>true</storeOutputAutomatically>
-    </recordLookups>
-    <recordLookups>
-        <name>User_Story_Pipeline</name>
-        <label>User Story Pipeline</label>
-        <locationX>176</locationX>
-        <locationY>287</locationY>
-        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
-        <connector>
-            <targetReference>Pipeline_Connections</targetReference>
-        </connector>
-        <filterLogic>or</filterLogic>
         <filters>
-            <field>Id</field>
+            <field>copado__Deployment_Flow__c</field>
             <operator>EqualTo</operator>
             <value>
                 <elementReference>$Record.copado__Project__r.copado__Deployment_Flow__c</elementReference>
             </value>
         </filters>
         <filters>
-            <field>Id</field>
+            <field>copado__Deployment_Flow__c</field>
             <operator>EqualTo</operator>
             <value>
                 <elementReference>$Record.copado__Release__r.copado__Project__r.copado__Deployment_Flow__c</elementReference>
             </value>
         </filters>
         <getFirstRecordOnly>true</getFirstRecordOnly>
-        <object>copado__Deployment_Flow__c</object>
+        <object>copado__Deployment_Flow_Step__c</object>
         <queriedFields>Id</queriedFields>
+        <queriedFields>copado__Branch__c</queriedFields>
+        <sortField>copado__Branch__c</sortField>
+        <sortOrder>Asc</sortOrder>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordUpdates>
+        <name>Clear_user_story_current_branch</name>
+        <label>Clear user story current branch</label>
+        <locationX>314</locationX>
+        <locationY>503</locationY>
+        <inputAssignments>
+            <field>Current_Branch__c</field>
+            <value>
+                <stringValue></stringValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
         <name>Update_user_story_current_branch</name>
         <label>Update user story current branch</label>
-        <locationX>176</locationX>
+        <locationX>50</locationX>
         <locationY>503</locationY>
         <inputAssignments>
             <field>Current_Branch__c</field>
@@ -96,35 +116,14 @@
         <inputReference>$Record</inputReference>
     </recordUpdates>
     <start>
-        <locationX>50</locationX>
+        <locationX>56</locationX>
         <locationY>0</locationY>
         <connector>
-            <targetReference>User_Story_Pipeline</targetReference>
+            <targetReference>Pipeline_Connections</targetReference>
         </connector>
-        <filterLogic>and</filterLogic>
-        <filters>
-            <field>copado__Environment__c</field>
-            <operator>IsChanged</operator>
-            <value>
-                <booleanValue>true</booleanValue>
-            </value>
-        </filters>
-        <filters>
-            <field>copado__Base_Branch__c</field>
-            <operator>IsNull</operator>
-            <value>
-                <booleanValue>false</booleanValue>
-            </value>
-        </filters>
-        <filters>
-            <field>copado__Base_Branch__c</field>
-            <operator>NotEqualTo</operator>
-            <value>
-                <stringValue></stringValue>
-            </value>
-        </filters>
+        <filterFormula>OR(ISNEW(), ISCHANGED({!$Record.copado__Environment__c}))</filterFormula>
         <object>copado__User_Story__c</object>
-        <recordTriggerType>Update</recordTriggerType>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
         <triggerType>RecordBeforeSave</triggerType>
     </start>
     <status>Draft</status>
