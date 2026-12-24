@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>User_Story_Title_Addition_Format__c</fullName>
+    <description>How the value is written in the user story title: Brackets, Colon or Dash. Blank means Brackets.</description>
+    <externalId>false</externalId>
+    <fieldManageability>SubscriberControlled</fieldManageability>
+    <inlineHelpText>Brackets: [PROJ-1234] Add new object. Colon: PROJ-1234: Add new object. Dash: PROJ-1234 - Add new object. In Suffix mode the separator comes first: Add new object: PROJ-1234.</inlineHelpText>
+    <label>User Story Title Addition Format</label>
+    <required>false</required>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Brackets</fullName>
+                <default>true</default>
+                <label>Brackets</label>
+            </value>
+            <value>
+                <fullName>Colon</fullName>
+                <default>false</default>
+                <label>Colon</label>
+            </value>
+            <value>
+                <fullName>Dash</fullName>
+                <default>false</default>
+                <label>Dash</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>
