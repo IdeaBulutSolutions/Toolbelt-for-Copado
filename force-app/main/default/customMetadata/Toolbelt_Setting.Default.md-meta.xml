@@ -15,6 +15,10 @@
         <value xsi:type="xsd:string">copadoccmint__JIRA_key__c</value>
     </values>
     <values>
+        <field>User_Story_Title_Addition_Format__c</field>
+        <value xsi:type="xsd:string">Brackets</value>
+    </values>
+    <values>
         <field>User_Story_Title_Addition_Mode__c</field>
         <value xsi:type="xsd:string">Prefix</value>
     </values>
