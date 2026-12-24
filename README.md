@@ -33,11 +33,12 @@ Welcome to Idea Bulut's Toolbelt for Copado. This repository contains a collecti
 
 ### User story title addition
  - Adds the value of a user story field, by default the Jira key, to the start or the end of the user story title, for example `[PROJ-1234] Add new object` or `Add new object [PROJ-1234]`
- - When the key changes the tag is replaced, and when the key is cleared the tag is removed
+ - When the key changes the tag is replaced, and when the key is cleared the tag is removed. After a change to the mode or the format, a story's tag is rewritten the next time the story is saved
  - Configure it in Setup > Custom Metadata Types > Toolbelt Setting > Default:
    - User Story Title Addition Enabled: turns the feature on (off by default)
    - User Story Title Addition Field: API name of the user story field to add, `copadoccmint__JIRA_key__c` by default
    - User Story Title Addition Mode: `Prefix` or `Suffix`
+   - User Story Title Addition Format: `Brackets` for `[PROJ-1234]` (the default), `Colon` for `PROJ-1234:` or `Dash` for `PROJ-1234 -`. In Suffix mode the separator comes first: `Add new object: PROJ-1234`, `Add new object - PROJ-1234`
    - User Story Title Allow Truncation: when the title would exceed 255 characters, cut the end of the original title. When unchecked, the text is not cut and the addition is left out (a tag for an old key is removed so the title never shows the wrong key)
 
 ### Parent bundle story
@@ -55,6 +56,7 @@ Welcome to Idea Bulut's Toolbelt for Copado. This repository contains a collecti
   - Fixed the README install link, which pointed to version 0.2.0 instead of the latest
   - Fixed the base branch control permission set letting users edit Current Branch, which let them get past the check
   - Added the Base Branch Bypass permission set, so release managers can deploy past the base branch on purpose
+  - Added a format setting for the user story title addition: brackets, colon or dash
 - 1.0.0
   - Fixed empty user story base branch causing flow to fail problem
 - 0.2.0
