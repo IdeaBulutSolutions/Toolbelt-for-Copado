@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customPermissions>
+        <enabled>true</enabled>
+        <name>Bypass_Base_Branch_Control</name>
+    </customPermissions>
+    <description>For release managers: lets users deploy a user story past its base branch on purpose</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>Toolbelt for Copado - Base Branch Bypass</label>
+</PermissionSet>

@@ -2,11 +2,12 @@
 <ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Prevent_deployment_when_story_in_base</fullName>
     <active>true</active>
-    <description>Prevents deployment of a user story past its base branch. Applies only when both the base branch and the current branch are filled in.</description>
+    <description>Prevents deployment of a user story past its base branch. Applies only when both the base branch and the current branch are filled in, and not to users with the Bypass Base Branch Control custom permission.</description>
     <errorConditionFormula>AND(
+    NOT($Permission.Bypass_Base_Branch_Control),
     NOT(ISBLANK(copado__User_Story__r.Current_Branch__c)),
     NOT(ISBLANK(copado__User_Story__r.copado__Base_Branch__c)),
     copado__User_Story__r.Current_Branch__c = copado__User_Story__r.copado__Base_Branch__c
 )</errorConditionFormula>
-    <errorMessage>You cannot deploy a user story past its base branch</errorMessage>
+    <errorMessage>You cannot deploy a user story past its base branch. If this deployment is intended, ask your release manager.</errorMessage>
 </ValidationRule>

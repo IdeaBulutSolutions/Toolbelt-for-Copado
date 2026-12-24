@@ -29,6 +29,7 @@ Welcome to Idea Bulut's Toolbelt for Copado. This repository contains a collecti
  - The permission set gives read-only access to Current Branch: the flow sets it, and users can't change it
  - Remove edit access on Current Branch (User Story) from profiles and other permission sets. Package installs can give profiles that access, and users who can edit the field can change it to get past the check
  - Applies only to user stories that have a base branch. A story without a base branch, or whose current branch has not been calculated yet, can be promoted
+ - To let release managers deploy past the base branch on purpose, assign them the Toolbelt for Copado - Base Branch Bypass permission set
 
 ### User story title addition
  - Adds the value of a user story field, by default the Jira key, to the start or the end of the user story title, for example `[PROJ-1234] Add new object` or `Add new object [PROJ-1234]`
@@ -53,6 +54,7 @@ Welcome to Idea Bulut's Toolbelt for Copado. This repository contains a collecti
   - Fixed the Scheduled Deployment File Remover failing on orgs with many deployments, and added a failure email
   - Fixed the README install link, which pointed to version 0.2.0 instead of the latest
   - Fixed the base branch control permission set letting users edit Current Branch, which let them get past the check
+  - Added the Base Branch Bypass permission set, so release managers can deploy past the base branch on purpose
 - 1.0.0
   - Fixed empty user story base branch causing flow to fail problem
 - 0.2.0

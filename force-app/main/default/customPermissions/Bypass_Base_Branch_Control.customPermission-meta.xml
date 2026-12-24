@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomPermission xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Lets the user deploy a user story past its base branch. The Prevent deployment when story in base validation rule does not apply to them.</description>
+    <isLicensed>false</isLicensed>
+    <label>Bypass Base Branch Control</label>
+</CustomPermission>
